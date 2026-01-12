@@ -1,0 +1,29 @@
+Practical NO 12 
+#include <iostream> 
+using namespace std; 
+// Recursive function to find factorial of n 
+long long factorial(int n) { 
+    if (n == 0 || n == 1) {      // Base case 
+        return 1; 
+    } else {                    // Recursive case 
+        return n * factorial(n - 1); 
+    } 
+} 
+int main() { 
+    int num; 
+    cout << "Name: Shubhangi Pawar" << endl; 
+    cout << "Enter a non-negative integer: "; 
+    cin >> num; 
+    if (num < 0) { 
+        cout << "Factorial of a negative number doesn't exist." << endl; 
+    } else { 
+        cout << "Factorial of " << num << " is " << factorial(num) << endl; 
+    } 
+  return 0; 
+}
+
+
+Output:
+Name: Shubhangi Pawar
+Enter a non-negative integer: 5
+Factorial of 5 is 120

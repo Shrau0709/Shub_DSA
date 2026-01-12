@@ -1,0 +1,236 @@
+Practical No. 11
+BUBBLE SORT :
+#include <iostream> 
+using namespace std;  
+int main() { 
+    int n, temp; 
+    cout << "Enter the number of elements: "; 
+    cin >> n; 
+    int arr[n]; 
+    cout << "Enter the elements: "; 
+    for (int i = 0; i < n; i++) { 
+        cin >> arr[i]; 
+    } 
+    for (int i = 0; i < n - 1; i++) { 
+        for (int j = 0; j < n - i - 1; j++) { 
+            if (arr[j] > arr[j + 1]) { 
+                temp = arr[j]; 
+                arr[j] = arr[j + 1]; 
+                arr[j + 1] = temp; 
+            } 
+        } 
+    }     
+    cout << "Name: Shubhangi Pawar"<<endl;      
+    cout << "Sorted array: "; 
+    for (int i = 0; i < n; i++) { 
+        cout << arr[i] << " "; 
+    } 
+ 
+    return 0; 
+}  
+
+Selection Sort :
+#include <iostream> 
+using namespace std;  
+int main()   
+{  
+int n, temp, min_ind;      
+cout << "Enter the value of n: ";     
+cin >> n;      
+int arr[n];      
+cout << "Enter array elements: ";     
+for(int i = 0; i < n; i++)  
+    {  
+        cin >> arr[i];  
+    }  
+    for(int i = 0; i < n - 1; i++)  
+    {  
+        min_ind = i;  
+        for(int j = i + 1; j < n; j++         )  
+        {  
+            if(arr[j] < arr[min_ind])  
+            {  
+                min_ind = j;  
+            }  
+        }  
+// Swap after finding the minimum in the remaining array         
+temp = arr[i];          
+arr[i] = arr[min_ind];          
+arr[min_ind] = temp;  
+}  
+cout << "Name: Shubhangi Pawar"<<endl;            
+cout << "Sorted array: ";     
+for(int i = 0; i < n; i++)         
+cout << arr[i] << " ";     	
+return 0; }  
+
+MERGE SORT:
+#include <iostream> 
+using namespace std;  
+void Divide(int arr[], int small, int large); void 
+Merge(int arr[], int small, int mid, int large);  
+int main() {      
+int arr[] = {41, 11, 83, 47, 92, 29, 74, 20};     
+int n = sizeof(arr) / sizeof(arr[0]);      
+int small = 0, large = n - 1;  
+Divide(arr, small, large);  
+cout << "Name: Shubhangi Pawar"<<endl;
+cout << "Sorted array: ";     
+for (int i = 0; i < n; i++)         
+cout << arr[i] << " ";     
+cout << endl;  
+return 0;  
+}  
+void Divide(int arr[], int small, int large) {     
+if (small < large) {  
+int mid = (small + large) / 2;         
+Divide(arr, small, mid);  
+Divide(arr, mid + 1, large);  
+Merge(arr, small, mid, large);  
+}  
+}  
+void Merge(int arr[], int small, int mid, int large) {     
+int x = small, y = mid + 1, z = 0;     
+int temp[100];  
+  
+ 
+while (x <= mid && y <= large) {         
+if (arr[x] < arr[y]) {  
+            temp[z] = arr[x];             
+z++; 
+x++;         
+}         
+else {  
+temp[z] = arr[y];                 
+z++;                 
+ y++;  
+        }  
+    }  
+  
+while (x <= mid)         
+temp[z++] = arr[x++];   
+while (y <= large)         
+temp[z++] = arr[y++];  
+ z = 0;      
+for (int i = small; i <= large; i++)         
+arr[i] = temp[z++];  
+}    
+
+Quick Sort :
+#include <iostream> 
+using namespace std; 
+ 
+// Partition function 
+int Quick(int arr[], int lwb, int upb) { 
+    int i = lwb + 1; 
+    int j = upb; 
+    int pivot = arr[lwb]; 
+    int temp; 
+ 
+    while (i <= j) { 
+        while (i <= upb && arr[i] <= pivot) 
+            i++; 
+ 
+        while (arr[j] > pivot) 
+            j--; 
+ 
+        if (i < j) { 
+            temp = arr[i]; 
+            arr[i] = arr[j]; 
+            arr[j] = temp; 
+        } 
+    } 
+ 
+    arr[lwb] = arr[j]; 
+    arr[j] = pivot; 
+ 
+    return j; 
+} 
+ 
+// Quick Sort function 
+void Sort(int arr[], int lwb, int upb) { 
+    if (lwb < upb) { 
+        int z = Quick(arr, lwb, upb); 
+        Sort(arr, lwb, z - 1); 
+        Sort(arr, z + 1, upb); 
+    } 
+} 
+ 
+int main() { 
+    int arr[] = {10, 11, 7, 69, 63, 4, 31}; 
+    int n = sizeof(arr) / sizeof(arr[0]); 
+ 
+    Sort(arr, 0, n - 1); 
+ 
+    cout << "Name: Shubhangi Pawar" << endl; 
+    cout << "Sorted array: "; 
+    for (int i = 0; i < n; i++) 
+        cout << arr[i] << " "; 
+ 
+    cout << endl; 
+    return 0; 
+} 
+
+
+
+
+INSERTION SORT  :
+#include <iostream> 
+using namespace std;  
+void InsertionSort(int arr[], int n) { 
+    int i, key, j; 
+    for (i = 1; i < n; i++) {      // Start from second element 
+        key = arr[i];              // Element to insert 
+        j = i - 1; 
+        // Move elements greater than key one position ahead 
+        while (j >= 0 && arr[j] > key) { 
+            arr[j + 1] = arr[j]; 
+            j--; 
+        } 
+        arr[j + 1] = key;          // Insert key at correct position 
+    } 
+}  
+int main() { 
+    int arr[] = {12, 11, 13, 5, 6}; 
+    int n = sizeof(arr) / sizeof(arr[0]); 
+    InsertionSort(arr, n); 
+    cout << "Name: Shubhangi Pawar" << endl; 
+    cout << "Sorted array: "; 
+    for (int i = 0; i < n; i++) 
+        cout << arr[i] << " "; 
+ 
+    cout << endl; 
+    return 0; 
+}
+
+Output:
+
+BUBBLE SORT :
+Enter the number of elements: 3
+Enter the elements: 40
+80
+120
+Name: Shubhangi Pawar
+Sorted array: 40 80 120
+
+Selection Sort :
+Enter the value of n: 3
+Enter array elements: 30
+60
+90
+Name: Shubhangi Pawar
+Sorted array: 30 60 90
+
+
+
+MERGE SORT:
+Name: Shubhangi Pawar
+Sorted array: 11 20 29 41 47 74 83 92
+
+Quick Sort :
+Name: Shubhangi Pawar
+Sorted array: 4 7 10 11 31 63 69
+
+INSERTION SORT  :
+Name: Shubhangi Pawar
+Sorted array: 5 6 11 12 13

@@ -1,0 +1,140 @@
+Practical No. 07
+#include <iostream>
+using namespace std;
+// Node structure
+struct Node {
+ int data;
+ Node* prev;
+ Node* next;
+};
+// Head pointer
+Node* head = nullptr;
+// Function to insert node at end
+void insertAtEnd(int value) {
+ Node* newNode = new Node();
+ newNode->data = value;
+ newNode->next = nullptr;
+ newNode->prev = nullptr;
+ if (head == nullptr) {
+ head = newNode;
+ return;
+ }
+ Node* temp = head;
+ while (temp->next != nullptr) {
+ temp = temp->next;
+ }
+ temp->next = newNode;
+ newNode->prev = temp;
+}
+// Function to delete node by position
+void deleteAtPosition(int position) {
+ if (head == nullptr) {
+ cout << "List is empty!" << endl;
+ return;
+ }
+ Node* temp = head;
+ // Case 1: Delete first node
+ if (position == 1) {
+ head = temp->next;
+ if (head != nullptr)
+ head->prev = nullptr;
+ delete temp;
+ cout << "Node deleted at position 1" << endl;
+ return;
+ }
+ // Traverse to desired position
+ for (int i = 1; temp != nullptr && i < position; i++) {
+ temp = temp->next;
+ }
+ // If position is invalid
+ if (temp == nullptr) {
+ cout << "Invalid position!" << endl;
+ return;
+ }
+ // Adjust pointers
+ if (temp->next != nullptr)
+ temp->next->prev = temp->prev;
+ if (temp->prev != nullptr)
+ temp->prev->next = temp->next;
+ delete temp;
+ cout << "Node deleted at position " << position << endl;
+}
+// Function for forward traversal
+void traverseForward() {
+ Node* temp = head;
+ if (temp == nullptr) {
+ cout << "List is empty!" << endl;
+ return;
+ }
+ cout << "Forward Traversal: ";
+ while (temp != nullptr) {
+ cout << temp->data << " ";
+ temp = temp->next;
+ }
+ cout << endl;
+}
+// Function for backward traversal
+void traverseBackward() {
+ if (head == nullptr) {
+ cout << "List is empty!" << endl;
+ return;
+ }
+ Node* temp = head;
+ while (temp->next != nullptr) { // go to last node
+ temp = temp->next;
+ }
+ cout << "Backward Traversal: ";
+ while (temp != nullptr) {
+ cout << temp->data << " ";
+ temp = temp->prev;
+ }
+ cout << endl;
+}
+// Main function
+int main() {
+ int choice, value, pos;
+ do {
+ cout << "\n--- Doubly Linked List Menu ---\n";
+ cout << "1. Insert at End\n";
+ cout << "2. Delete by Position\n";
+ cout << "3. Traverse Forward\n";
+ cout << "4. Traverse Backward\n";
+ cout << "5. Exit\n";
+ cout << "Enter your choice: ";
+ cin >> choice;
+ switch (choice) {
+ case 1:
+ cout << "Enter value to insert: ";
+ cin >> value;
+ insertAtEnd(value);
+ break;
+ case 2:
+ cout << "Enter position to delete: ";
+ cin >> pos;
+ deleteAtPosition(pos);
+ break;
+ case 3:
+ traverseForward();
+ break;
+ case 4:
+ traverseBackward();
+ break;
+ case 5:
+ cout << "Exiting..." << endl;
+ break;
+ default:
+ cout << "Invalid choice! Please try again." << endl;
+ }
+ } while (choice != 5);
+ return 0;
+}
+
+Output:
+--- Doubly Linked List Menu ---
+1. Insert at End
+2. Delete by Position
+3. Traverse Forward
+4. Traverse Backward
+5. Exit
+Enter your choice: 5
+Exiting...

@@ -1,0 +1,61 @@
+Practical NO 10
+#include <iostream> 
+#include <vector> 
+#include <queue> 
+using namespace std; 
+vector<int> BFSGraph(int v, vector<int> adj[]) 
+{ 
+queue<int> q; 
+vector<bool> visited(v, false); 
+vector<int> res; 
+// Start BFS from vertex 0 
+q.push(0); 
+visited[0] = true; 
+while (!q.empty()) 
+{ 
+int curr = q.front(); 
+q.pop(); 
+res.push_back(curr); 
+for (int j = 0; j < adj[curr].size(); j++) 
+{ 
+if (!visited[adj[curr][j]]) 
+{ 
+visited[adj[curr][j]] = true; 
+q.push(adj[curr][j]); 
+} 
+} 
+} 
+return res; 
+} 
+int main() 
+{ 
+int v, e; 
+cout << "Enter number of vertices: "; 
+cin >> v; 
+cout << "Enter number of edges: "; 
+cin >> e; 
+vector<int> adj[v]; 
+cout << "Enter edges (u v):\n"; 
+for (int i = 0; i < e; i++) 
+{ 
+int u, v2; 
+cin >> u >> v2; 
+// Undirected graph 
+adj[u].push_back(v2); 
+adj[v2].push_back(u); 
+} 
+vector<int> bfs = BFSGraph(v, adj); 
+cout << "BFS Traversal: "; 
+for (int i = 0; i < bfs.size(); i++) 
+cout << bfs[i] << " "; 
+return 0; 
+}
+
+Output:
+Enter number of vertices: 5
+Enter number of edges: 4
+Enter edges (u v):   
+0 1
+0 2
+1 3
+1 4

@@ -1,0 +1,212 @@
+Practical No. 08
+#include <iostream>
+using namespace std;
+struct Node {
+ int data;
+ Node* next;
+};
+class CircularLinkedList {
+private:
+ Node* tail;
+public:
+ CircularLinkedList() : tail(NULL) {}
+ void insertBegin(int data) {
+ Node* newNode = new Node;
+ newNode->data = data;
+ if (tail == NULL) {
+ tail = newNode;
+ newNode->next = newNode;
+ } else {
+ newNode->next = tail->next;
+ tail->next = newNode;
+ }
+ }
+ void insertEnd(int data) {
+ Node* newNode = new Node;
+ newNode->data = data;
+ if (tail == NULL) {
+ tail = newNode;
+ newNode->next = newNode;
+ } else {
+ newNode->next = tail->next;
+ tail->next = newNode;
+ tail = newNode;
+ }
+ }
+ void insertAtPosition(int data, int pos) {
+ if (pos <= 0) {
+ cout << "Invalid position\n";
+ return;
+ }
+ if (tail == NULL || pos == 1) {
+ insertBegin(data);
+ if (tail->next == tail && pos > 1) {
+ cout << "Position exceeds list length. Inserted at beginning.\n";
+ }
+ return;
+ }
+ Node* temp = tail->next;
+ int count = 1;
+ while (count < pos - 1 && temp != tail) {
+ temp = temp->next;
+ count++;
+ }
+ if (count != pos - 1) {
+ cout << "Position exceeds list length. Inserted at end.\n";
+ insertEnd(data);
+ return;
+ }
+ Node* newNode = new Node;
+ newNode->data = data;
+ newNode->next = temp->next;
+ temp->next = newNode;
+ if (temp == tail) {
+ tail = newNode;
+ }
+ }
+ void deleteBegin() {
+ if (tail == NULL) return;
+ Node* head = tail->next;
+ if (tail == head) {
+ delete tail;
+ tail = NULL;
+ } else {
+ tail->next = head->next;
+ delete head;
+ }
+ }
+ void deleteEnd() {
+ if (tail == NULL) return;
+ Node* temp = tail->next;
+ if (tail == temp) {
+ delete tail;
+ tail = NULL;
+ } else {
+ while (temp->next != tail)
+ temp = temp->next;
+ temp->next = tail->next;
+ delete tail;
+ tail = temp;
+ }
+ }
+ void deleteAtPosition(int pos) {
+ if (tail == NULL || pos <= 0) return;
+ Node* head = tail->next;
+ if (pos == 1) {
+ deleteBegin();
+ return;
+ }
+ Node* temp = head;
+ int count = 1;
+ while (count < pos - 1 && temp->next != head) {
+ temp = temp->next;
+ count++;
+ }
+ Node* toDelete = temp->next;
+ if (toDelete == head || pos > count + 1) {
+ cout << "Invalid position\n";
+ return;
+ }
+ temp->next = toDelete->next;
+ if (toDelete == tail) {
+ tail = temp;
+ }
+ delete toDelete;
+ }
+ void display() {
+ if (tail == NULL) {
+ cout << "List is empty\n";
+ return;
+ }
+ Node* temp = tail->next;
+ do {
+ cout << temp->data << " ";
+ temp = temp->next;
+ } while (temp != tail->next);
+ cout << endl;
+ }
+};
+int main() {
+ CircularLinkedList cll;
+ int choice, data, pos;
+ do {
+ cout << "\nMenu:\n";
+ cout << "1. Insert at Beginning\n";
+ cout << "2. Insert at End\n";
+ cout << "3. Insert at Position\n";
+ cout << "4. Delete from Beginning\n";
+ cout << "5. Delete from End\n";
+ cout << "6. Delete from Position\n";
+ cout << "7. Display List\n";
+ cout << "0. Exit\n";
+ cout << "Enter your choice: ";
+ cin >> choice;
+ switch (choice) {
+ case 1:
+ cout << "Enter data to insert at beginning: ";
+ cin >> data;
+ cll.insertBegin(data);
+ break;
+ case 2:
+ cout << "Enter data to insert at end: ";
+ cin >> data;
+ cll.insertEnd(data);
+ break;
+ case 3:
+ cout << "Enter data to insert: ";
+ cin >> data;
+ cout << "Enter position to insert at: ";
+ cin >> pos;
+ cll.insertAtPosition(data, pos);
+ break;
+ case 4:
+ cll.deleteBegin();
+ cout << "Deleted from beginning.\n";
+ break;
+ case 5:
+ cll.deleteEnd();
+ cout << "Deleted from end.\n";
+ break;
+ case 6:
+ cout << "Enter position to delete from: ";
+ cin >> pos;
+ cll.deleteAtPosition(pos);
+ cout << "Deleted from position " << pos << ".\n";
+ break;
+ case 7:
+ cout << "Circular Linked List: ";
+ cll.display();
+ break;
+ case 0:
+ cout << "Exiting program.\n";
+ break;
+ default:
+ cout << "Invalid choice. Try again.\n";
+ }
+ } while (choice != 0);
+ return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+Output:
+Menu:
+1. Insert at Beginning
+2. Insert at End
+3. Insert at Position
+4. Delete from Beginning
+5. Delete from End
+6. Delete from Position
+7. Display List
+0. Exit
+Enter your choice: 0
+Exiting program.
